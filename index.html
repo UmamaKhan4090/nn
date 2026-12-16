@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosy Air Conditioners - Stay Cool in Style</title>
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="home.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="icon" href="images/logo1.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="script.js">
+    <style>
+        /* Chatbot container styles */
+        #chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        /* Chatbot button styles */
+        #chatbot-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #0099ff;
+            color: white;
+            border: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        #chatbot-button:hover {
+            background-color: #0077cc;
+            transform: scale(1.1);
+        }
+        
+        /* Chatbot window styles */
+        #chatbot-window {
+            display: none;
+            width: 300px;
+            height: 400px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chatbot-header {
+            background-color: #0099ff;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+        }
+        
+        .chatbot-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #ddd;
+            background-color: white;
+        }
+        
+        #chatbot-input-field {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+        
+        #chatbot-send {
+            margin-left: 10px;
+            padding: 10px 15px;
+            background-color: #0099ff;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        
+        /* Message styles */
+        .message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 18px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        
+        .user-message {
+            background-color: #e3f2fd;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .bot-message {
+            background-color: #f1f1f1;
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 480px) {
+            #chatbot-container {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            #chatbot-window {
+                width: 280px;
+                height: 350px;
+                right: 0;
+                bottom: 70px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+ <header>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container-fluid px-3 px-md-5">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <div class="logo-animation me-2"><i class="fas fa-snowflake"></i></div>
+        <span class="brand-text">Cosy Air Conditioners</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">
+              <i class="fas fa-home d-lg-none me-2"></i>Home
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">
+              <i class="fas fa-info-circle d-lg-none me-2"></i>About Cosy
+            </a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fas fa-box-open me-1 d-none d-lg-inline"></i>Services
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" href="ac-installation.html">Installation</a></li>
+              <li><a class="dropdown-item" href="ac-maintenance.html">Maintenance</a></li>
+              <li><a class="dropdown-item" href="ac-repair.html">Repairing</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="duct-cleaning.html">Duct-Cleaning</a></li>
+              <li><a class="dropdown-item" href="refrigerant-recharge.html">Refrigerant</a></li>
+              <li><a class="dropdown-item" href="thermostat-installation.html">Thermostat</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="brandsDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fas fa-tags me-1 d-none d-lg-inline"></i>Brands
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="brandsDropdown">
+              <li><a class="dropdown-item" href="mitsubishi.html">Mitsubishi</a></li>
+              <li><a class="dropdown-item" href="orient.html">Orient</a></li>
+              <li><a class="dropdown-item" href="lg.html">LG</a></li>
+              <li><a class="dropdown-item" href="sanyo.html">Sanyo</a></li>
+              <li><a class="dropdown-item" href="carrier.html">Carrier</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link btn-contact" href="contact.html">
+              <i class="fas fa-envelope me-1"></i>
+              <span class="d-none d-md-inline">Contact Us</span>
+              <span class="d-inline d-md-none">Contact</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+ 
+    <!-- //js -->
+<!-- Chatbot Container -->
+    <div id="chatbot-container">
+        <div id="chatbot-window">
+            <div class="chatbot-header">
+                COSY AIR CONDITIONERS Assistant
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot-message">
+                    Hello! I'm your COSY AIR CONDITIONERS assistant. How can I help you today?
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbot-input-field" placeholder="Type your question...">
+                <button id="chatbot-send">Send</button>
+            </div>
+        </div>
+        <button id="chatbot-button">💬</button>
+    </div>
+
+    <script>
+        // Toggle chatbot window
+        document.getElementById('chatbot-button').addEventListener('click', function() {
+            const chatbotWindow = document.getElementById('chatbot-window');
+            if (chatbotWindow.style.display === 'flex') {
+                chatbotWindow.style.display = 'none';
+            } else {
+                chatbotWindow.style.display = 'flex';
+            }
+        });
+        
+        // Send message function
+        document.getElementById('chatbot-send').addEventListener('click', sendMessage);
+        document.getElementById('chatbot-input-field').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        function sendMessage() {
+            const inputField = document.getElementById('chatbot-input-field');
+            const message = inputField.value.trim();
+            
+            if (message) {
+                // Add user message to chat
+                addMessage(message, 'user');
+                inputField.value = '';
+                
+                // Simulate bot thinking
+                setTimeout(() => {
+                    const botResponse = generateResponse(message);
+                    addMessage(botResponse, 'bot');
+                }, 500);
+            }
+        }
+        
+        function addMessage(text, sender) {
+            const messagesContainer = document.getElementById('chatbot-messages');
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message');
+            messageElement.classList.add(sender + '-message');
+            messageElement.textContent = text;
+            messagesContainer.appendChild(messageElement);
+            
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        // Simple response generation (replace with actual AI integration)
+        function generateResponse(userMessage) {
+            const lowerMessage = userMessage.toLowerCase();
+            
+            // Common questions about air conditioners
+            if (lowerMessage.includes('hello') || lowerMessage.includes('hi')) {
+                return "Hello! Welcome to COSY AIR CONDITIONERS. How can I assist you today?";
+            } else if (lowerMessage.includes('price') || lowerMessage.includes('cost')) {
+                return "Our air conditioners range from ₹25,000 to ₹80,000 depending on the model and features. Would you like details on a specific model?";
+            } else if (lowerMessage.includes('install') || lowerMessage.includes('installation')) {
+                return "We provide professional installation services with every purchase. Installation typically takes 2-4 hours and is done by certified technicians.";
+            } else if (lowerMessage.includes('service') || lowerMessage.includes('maintenance')) {
+                return "We offer annual maintenance contracts starting at ₹2,500/year. This includes 2 servicing visits and priority support.";
+            } else if (lowerMessage.includes('warranty')) {
+                return "All our ACs come with a 5-year warranty on compressor and 1-year comprehensive warranty. Extended warranty options are available.";
+            } else if (lowerMessage.includes('contact') || lowerMessage.includes('number')) {
+                return "You can reach us at 1800-123-4567 or visit our showroom at 123 Cool Street, Mumbai. We're open 9AM-8PM daily.";
+            } else if (lowerMessage.includes('model') || lowerMessage.includes('type')) {
+                return "We offer split ACs (1 ton to 2 ton), window ACs, and inverter ACs from top brands like Daikin, LG, and Voltas. Which type are you interested in?";
+            } else if (lowerMessage.includes('energy') || lowerMessage.includes('star') || lowerMessage.includes('efficient')) {
+                return "Our 5-star rated inverter ACs can save up to 40% on electricity bills compared to conventional models. Would you like recommendations?";
+            } else {
+                return "Thank you for your question about COSY AIR CONDITIONERS. For detailed assistance, please call our customer care at 1800-123-4567 or visit our website.";
+            }
+        }
+    </script>
+
+    <section id="home" class="video-hero">
+        <div class="video-background">
+            <video autoplay muted loop playsinline>
+                <source src="videos/video" type="video/mp4">
+                <source src="videos/video2" type="video/webm">
+               
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h1 class="display-3 fw-bold mb-4">Hello There!
+                            Welcome To Cosy</h1>
+                        <p class="lead mb-4">Experience the next generation of air conditioning with our
+                            energy-efficient, smart, and stylish units.</p>
+
+                        <a href="perfect.html" class="btn btn-primary">Our Menu</a>
+
+                        <a href="brands.html" class="btn btn-primary">Brands</a>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-12">
+                <h2>About Cosy Air Conditioners</h2>
+                <p>Welcome to Cosy Air Conditioners, where we specialize in creating the perfect indoor climate for your
+                    home or business.Creating air around the world for greater happiness and greater comfort—
+                    To realize a sustainable society, Cosy will pursue new values in the environment and air.
+                    For Perfecting the Air, Cosy will pursue solutions in the realm of air to contribute to the
+                    well-being of the “earth” “cities” and “people.”</p>
+            </div>
+        </div>
+    </main>
+
+    <div class="container py-5">
+  <div class="row g-4">
+  
+    <!-- Card 1: Zoom-in -->
+    <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+      <div class="card h-100">
+        <img src="images/ac3.jpg" alt="Ideal Air by Cosy" class="card-img-top" />
+        <div class="card-body">
+          <h5 class="card-title">The Ideal Air by Cosy</h5>
+          <p class="card-text">
+            Cosy will realize a bright future by creating ideal air. At Cosy, we go well beyond just
+            quoting a shelf product or merely quoting from a plan.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 1: Zoom-in -->
+    <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+      <div class="card h-100">
+        <img src="images/ac1.jpg" alt="Perfecting Air Stories" class="card-img-top" />
+        <div class="card-body">
+          <h5 class="card-title">Perfecting the Air Stories</h5>
+          <p class="card-text">
+            To continue Perfecting the Air, Cosy provides the ideal air suited for different countries
+            and regions throughout the world. You can find the world's top brands.
+          </p>
+        </div>
+      </div>
+    </div>
+
+     <!-- Card 1: Zoom-in -->
+    <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+      <div class="card h-100">
+        <img src="images/ac2.jpg" alt="Power to Create Air" class="card-img-top" />
+        <div class="card-body">
+          <h5 class="card-title">The Power to Create the Air of the Future</h5>
+          <p class="card-text">
+            Cosy strives to provide not only air conditioning but also total comfort in environments
+            through air.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+    <!-- //ac types -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="display-4 fw-bold text-primary">Types Of AC We Install</h2>
+                <p class="lead">Make your space cooler than before</p>
+            </div>
+            <div class="container py-5">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <img src="images/splitt" alt="Ideal Air by Cosy" class="card-img-top" />
+                            <div class="card-body">
+                                <h5 class="card-title">Split Air Conditioner</h5>
+                                <p class="card-text">
+                                    Installs simply and unobtrusively to buildings with no need for ductwork.A split air
+                                    conditioner is a versatile cooling system that consists of two main components: an
+                                    indoor unit and an outdoor unit. Custom Split ACs for battery storage systems
+                                </p>
+                                <a href="split.html" class="btn btn-learn">› Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <img
+                                src="https://blog-cdn.el.olx.com.pk/wp-content/uploads/2023/05/22162336/Tecno-O-1024x686.jpg" />
+                            <div class="card-body">
+                                <h5 class="card-title">Cabinet Air Conditioner</h5>
+                                <p class="card-text">
+                                    Custom Cabinet ACs for battery storage systems. IP55 protection, -40°C to +55°C
+                                    operation. Professional cooling solutions for data centers & telecom cabinets. 24/7
+                                    stable operation.
+                                </p>
+                                <a href="cabinet.html" class="btn btn-learn">› Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <img src="images/cass" alt="Power to Create Air" class="card-img-top" />
+                            <div class="card-body">
+                                <h5 class="card-title">Cassette Air Conditioner</h5>
+                                <p class="card-text">
+                                    A cassette air conditioner works much like other split systems. However, the real
+                                    difference is the head unit of the cassette is mounted flush with the ceiling for a
+                                    sleek look. Custom cassette ACs for battery storage systems. We offer different
+                                    brands.
+                                </p>
+                                <a href="cassette.html" class="btn btn-learn">› Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Features Section -->
+           <section id="features" class="py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <h2 class="display-4 fw-bold text-primary">Why Choose Cosy?</h2>
+      <p class="lead">Innovative features that set us apart</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-card p-4 shadow transform-3d">
+          <div class="feature-icon mb-3">
+            <i class="bi bi-lightning-charge text-primary"></i>
+          </div>
+          <h3>Energy Efficient</h3>
+          <p>Our inverter technology saves up to 40% more energy compared to conventional ACs.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-card p-4 shadow transform-3d">
+          <div class="feature-icon mb-3">
+            <i class="bi bi-phone text-primary"></i>
+          </div>
+          <h3>Smart Control</h3>
+          <p>Control your AC from anywhere using our mobile app with voice assistant integration.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-card p-4 shadow transform-3d">
+          <div class="feature-icon mb-3">
+            <i class="bi bi-shield-check text-primary"></i>
+          </div>
+          <h3>Air Purification</h3>
+          <p>Advanced filters remove dust, pollen, and bacteria for cleaner, healthier air.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+        <div class="feature-card p-4 shadow transform-3d">
+          <div class="feature-icon mb-3">
+            <i class="bi bi-volume-mute text-primary"></i>
+          </div>
+          <h3>Whisper Quiet</h3>
+          <p>Special noise reduction technology keeps operation below 19dB for peaceful cooling.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+        <div class="feature-card p-4 shadow transform-3d">
+          <div class="feature-icon mb-3">
+            <i class="bi bi-thermometer-snow text-primary"></i>
+          </div>
+          <h3>Fast Cooling</h3>
+          <p>Turbo mode cools your room 30% faster than standard air conditioners.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="600">
+        <div class="feature-card p-4 shadow transform-3d">
+          <div class="feature-icon mb-3">
+            <i class="bi bi-tree text-primary"></i>
+          </div>
+          <h3>Eco Friendly</h3>
+          <p>Uses R32 refrigerant with lower global warming potential.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+            <!-- About Section -->
+            <section id="about" class="py-5 bg-light">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6 mb-4 mb-lg-0">
+                        </div>
+                    </div>
+                    <div class="col-lg-2.mb-4.mb-lg-0">
+                        <img src="images/imgg" alt="Description" class="img-fluid w-100 rounded shadow-lg">
+                    </div>
+                    <h2 class="display-4 fw-bold text-primary mb-4">Perfecting the Air
+                        Around the World</h2>
+                    <p class="lead">We are providing suitable air for every space
+                        in all the countries around the world.</p>
+                    <p>Founded with a vision to revolutionize home cooling, Cosy Air Conditioners has grown to become a
+                        leader in energy-efficient climate control solutions. Our commitment to quality, innovation, and
+                        customer satisfaction has earned us numerous industry awards.</p>
+                    <p>We combine cutting-edge technology with elegant design to create air conditioners that not only
+                        perform exceptionally but also enhance your living space.</p>
+                    <div class="stats mt-4">
+                        <div class="row">
+                            <div class="col-4">
+                                <div class="stat-box bg-primary text-white p-3 text-center transform-3d">
+                                    <h3 class="mb-0">10k+</h3>
+                                    <p class="mb-0">Clients</p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-box bg-primary text-white p-3 text-center transform-3d">
+                                    <h3 class="mb-0">15+</h3>
+                                    <p class="mb-0">Countries</p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-box bg-primary text-white p-3 text-center transform-3d">
+                                    <h3 class="mb-0">24/7</h3>
+                                    <p class="mb-0">Support</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+        </div>
+    </section>
+    <div class="warranty-page">
+        <!-- Header Section -->
+      <header class="warranty-header">
+  <div class="container">
+
+    <!-- Animated Heading -->
+    <h1 class="text-center mb-5" data-aos="fade-down" data-aos-delay="100">
+      OUR WARRANTY PROMISE
+    </h1>
+
+    <!-- Animated Warranty Card -->
+    <div class="warranty-card transform-3d" data-aos="fade-down" data-aos-delay="300">
+      <h2>INSTALLATION WARRANTY</h2>
+      <p>
+        You need some protection that the parts or equipment that we install will work as promised. So we
+        follow the Golden Rule and make sure you receive two very important warranty protections.
+      </p>
+    </div>
+
+  </div>
+</header>
+
+
+        <!-- Features Section -->
+       <section class="warranty-features">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Feature 1 -->
+      <div class="col-md-4" data-aos="flip-left" data-aos-delay="100">
+        <div class="feature-card transform-3d">
+          <div class="feature-icon">
+            <i class="bi bi-headset"></i>
+          </div>
+          <h3>24/7 CLIENT SUPPORT</h3>
+          <p>
+            Our Service Center is your 'first-response' to problem resolution. Our customer service
+            agents are available 24-hours-a-day, 7-days-a-week, 365-days-a-year to coordinate your
+            request for service.
+          </p>
+        </div>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="col-md-4" data-aos="flip-left" data-aos-delay="200">
+        <div class="feature-card transform-3d">
+          <div class="feature-icon">
+            <i class="bi bi-award"></i>
+          </div>
+          <h3>100% SATISFACTION GUARANTEE</h3>
+          <p>
+            We always include the Service Experts 100% Satisfaction Guarantee. That's right, one
+            hundred percent. We even give it to you in writing. It's our 100% commitment to you.
+          </p>
+        </div>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="col-md-4" data-aos="flip-left" data-aos-delay="300">
+        <div class="feature-card transform-3d">
+          <div class="feature-icon">
+            <i class="bi bi-shield-check"></i>
+          </div>
+          <h3>EXTENDED WARRANTY OPTIONS</h3>
+          <p>
+            Upgrade your standard warranty with our extended protection plans for additional peace of
+            mind and coverage beyond the initial period.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+        <!-- Brands Section -->
+       <section class="warranty-brands">
+  <div class="container">
+    <h2 class="text-center mb-5">OUR TRUSTED BRANDS</h2>
+    <div class="brands-grid">
+      <div class="brand-logo transform-3d">
+        <img src="images/mitsubishi2.png" alt="Mitsubishi">
+      </div>
+      <div class="brand-logo transform-3d">
+        <img src="images/neworient.png" alt="Orient">
+      </div>
+      <div class="brand-logo transform-3d">
+        <img src="images/newlg.png" alt="LG">
+      </div>
+      <div class="brand-logo transform-3d">
+        <img src="images/sanyo-jpg" alt="Sanyo">
+      </div>
+      <div class="brand-logo transform-3d">
+        <img src="images/newcar.png" alt="Carrier">
+      </div>
+    </div>
+  </div>
+</section>
+
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="display-4 fw-bold text-primary">Get in Touch</h2>
+                <p class="lead">Have questions? We're here to help!</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="contact-info bg-primary text-white p-4 h-100 shadow transform-3d">
+                        <h3 class="mb-4">Contact Information</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-3">
+                                <i class="bi bi-geo-alt me-2"></i> DHA Phase 6 Khayaban-e-Muhafiz Karachi,Pakistan
+                            </li>
+                            <li class="mb-3">
+                                <i class="bi bi-telephone me-2"></i> (92) 4156-78970
+                            </li>
+                            <li class="mb-3">
+                                <i class="bi bi-envelope me-2"></i> info@cosyairconditioners.com
+                            </li>
+                            <li class="mb-3">
+                                <i class="bi bi-clock me-2"></i> Mon-Fri: 9AM - 6PM
+                            </li>
+                        </ul>
+                        <div class="social-links mt-4">
+                            <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+                            <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+                            <a href="#" class="text-white"><i class="bi bi-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+  <div class="col-lg-6">
+  <div class="contact-form bg-white p-4 shadow transform-3d">
+    <h3 class="mb-4">Send Us a Message</h3>
+    <form id="contactForm" class="needs-validation" novalidate>
+      <div class="mb-3">
+        <label for="name" class="form-label visually-hidden">Your Name</label>
+        <input type="text" class="form-control" id="name" placeholder="Your Name" 
+               pattern="[A-Za-z ]{3,}" required>
+        <div class="invalid-feedback">Please enter your name (minimum 3 letters)</div>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label visually-hidden">Your Email</label>
+        <input type="email" class="form-control" id="email" placeholder="Your Email"
+               pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" required>
+        <div class="invalid-feedback">Please enter a valid email address</div>
+      </div>
+      <div class="mb-3">
+        <label for="phone" class="form-label visually-hidden">Phone Number</label>
+        <input type="tel" class="form-control" id="phone" placeholder="Phone Number"
+               pattern="[0-9]{7,15}">
+        <div class="invalid-feedback">Please enter 7-15 digits only</div>
+      </div>
+      <div class="mb-3">
+        <label for="interest" class="form-label visually-hidden">I'm interested in...</label>
+        <select class="form-select" id="interest" required>
+          <option value="" selected disabled>I'm interested in...</option>
+          <option value="Cosy Breeze">Cosy Breeze</option>
+          <option value="Cosy Frost">Cosy Frost</option>
+          <option value="Cosy Arctic">Cosy Arctic</option>
+          <option value="Other">Other</option>
+        </select>
+        <div class="invalid-feedback">Please select an option</div>
+      </div>
+      <div class="mb-3">
+        <label for="message" class="form-label visually-hidden">Your Message</label>
+        <textarea class="form-control" id="message" rows="4" placeholder="Your Message"
+                  minlength="10" required></textarea>
+        <div class="invalid-feedback">Please enter at least 10 characters</div>
+      </div>
+      <div id="formFeedback" class="alert d-none"></div>
+      <button type="submit" class="btn btn-primary">
+        <span class="submit-text">Send Message</span>
+        <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+      </button>
+    </form>
+  </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const form = document.getElementById('contactForm');
+  const feedbackEl = document.getElementById('formFeedback');
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const submitText = submitBtn.querySelector('.submit-text');
+  const spinner = submitBtn.querySelector('.spinner-border');
+
+  // Real-time validation on input
+  form.addEventListener('input', function(e) {
+    const input = e.target;
+    if (input.checkValidity()) {
+      input.classList.remove('is-invalid');
+      input.classList.add('is-valid');
+    } else {
+      input.classList.remove('is-valid');
+    }
+    feedbackEl.classList.add('d-none');
+  });
+
+  // Validate on blur
+  const fields = form.querySelectorAll('input, select, textarea');
+  fields.forEach(field => {
+    field.addEventListener('blur', function() {
+      this.classList.add('was-validated');
+      if (!this.checkValidity()) {
+        this.classList.add('is-invalid');
+      }
+    });
+  });
+
+  // Form submission
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    if (!form.checkValidity()) {
+      e.stopPropagation();
+      form.classList.add('was-validated');
+      
+      // Find first invalid field and focus it
+      const firstInvalid = form.querySelector(':invalid');
+      if (firstInvalid) {
+        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstInvalid.focus();
+      }
+      return;
+    }
+
+    // Show loading state
+    submitText.textContent = 'Sending...';
+    spinner.classList.remove('d-none');
+    submitBtn.disabled = true;
+
+    // Simulate form submission (replace with actual AJAX call)
+    setTimeout(() => {
+      // Hide loading state
+      submitText.textContent = 'Send Message';
+      spinner.classList.add('d-none');
+      submitBtn.disabled = false;
+
+      // Show success message
+      feedbackEl.textContent = 'Your message has been sent successfully!';
+      feedbackEl.classList.remove('d-none', 'alert-danger');
+      feedbackEl.classList.add('alert-success');
+      
+      // Reset form after successful submission
+      form.reset();
+      form.classList.remove('was-validated');
+      
+      // Remove validation classes
+      fields.forEach(field => {
+        field.classList.remove('is-valid', 'is-invalid');
+      });
+      
+      // Scroll to feedback message
+      feedbackEl.scrollIntoView({ behavior: 'smooth' });
+    }, 1500);
+  });
+});
+</script>
+    </section>
+    
+
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <img src="images/footer3.jpg" alt="Cosy Air Conditioners">
+                </div>
+                <p>Providing premium air conditioning solutions for homes and businesses since 2010. We keep you cool
+                    when it's hot outside.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                  
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h3 class="footer-heading">Quick Links</h3>
+                <ul>
+                    <nav>
+                        <ul>
+                          <a href="index.html">Home</a>
+                        </ul>
+                    </nav>
+                    <nav>
+                        <ul>
+                            <a href="about.html">About Cosy</a>
+                        </ul>
+                    </nav>
+                    <nav>
+                        <ul>
+                            <a href="ac-installation.html">Services</a>
+                        </ul>
+                    </nav>
+                    <nav>
+                        <ul>
+                            <a href="brands.html">Brands</a>
+                        </ul>
+                    </nav>
+                    <nav>
+                        <ul>
+                            <a href="contact.html">Contact us</a>
+                        </ul>
+                    </nav>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3 class="footer-heading">Services</h3>
+                <ul>
+                    <nav>
+                        <ul>
+                            <a href="ac-installation.html">AC-Installation</a>
+                        </ul>
+                    </nav>
+                    <nav>
+                        <ul>
+                            <a href="ac-maintenance.html">AC-Maintenance</a>
+                        </ul>
+                    </nav>
+                    <nav>
+                        <ul>
+                            <a href="ac-repair.html">AC-Repair</a>
+                        </ul>
+                    </nav>
+                    <nav>
+                        <ul>
+                            <a href="duct-cleaning.html">Duct-Cleaning</a>
+                        </ul>
+                    </nav>
+                    <nav>
+                        <ul>
+                            <a href="refrigerant-recharge.html">Refrigerant-recharge</a>
+                        </ul>
+                    </nav>
+                    <nav>
+                        <ul>
+                            <a href="thermostat-installation.html">Thermostat-Installation</a>
+                        </ul>
+                    </nav>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h3 class="footer-heading">Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> DHA Phase 6 Khayaban-e-Muhafiz Karachi,Pakistan</p>
+                <p><i class="fas fa-phone-alt"></i> (92) 4156-78970</p>
+                <p><i class="fas fa-envelope"></i> info@cosyairconditioners.com</p>
+                <p><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 6:00 PM</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2023 Cosy Air Conditioners. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a
+                    href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+
+</body>
+</html>

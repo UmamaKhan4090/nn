@@ -1,0 +1,310 @@
+/* General Styles */
+  :root {
+      --primary-color: #ffffff;
+      --primary-dark: #fcfdff;
+      --primary-light: #f2f7ff;
+      --white: #ffffff;
+      --light: #f8f9fa;
+      --dark: #ffffff;
+    }
+
+    /* Navbar logo */
+    .logo-animation {
+      font-size: 2.3rem;
+      color: #1439b3;
+      animation: pulse 2s infinite;
+    }
+.navbar {
+ 
+  box-shadow: 0 4px 20px rgba(52, 116, 255, 0.5) !important;
+}
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    .navbar-background {
+      background-color: #ffffff;
+      box-shadow: 0 5px 15px rgb(0, 0, 0);
+    }
+
+    .brand-text {
+      font-weight: 900;
+      font-size: 1.8rem;
+      background: linear-gradient(to right, #3964f0, #000000);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-link {
+      color: #0648ff;
+      background-color: #d9e8fc;
+      border-radius: 190px;
+      padding: 0.5rem 1.5rem !important;
+      margin-left: 0.5rem;
+      transition: all 0.3s;
+    }
+
+    .nav-link:hover {
+      background-color: #1c3eff;
+      color: #fff;
+    }
+
+    .btn-contact {
+      background-color: #d9e8fc;
+      border-radius: 50px;
+      padding: 0.5rem 1.5rem !important;
+      margin-left: 0.5rem;
+      transition: all 0.3s;
+    }
+
+    .btn-contact:hover {
+      background-color: #1c3eff;
+      color: #fff;
+    }
+
+    .dropdown-menu {
+      border: none;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    }
+
+    .dropdown-item {
+      padding: 0.5rem 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .dropdown-item:hover {
+      background-color: transparent;
+      color: #000000;
+      padding-left: 1.8rem;
+    }
+
+    /* Responsive Fixes */
+    @media (max-width: 991.98px) {
+      .navbar-collapse {
+        background: linear-gradient(135deg, #ffffff 0%, #dbe5ff 100%);
+        padding: 1rem;
+        border-radius: 0.5rem;
+        margin-top: 0.5rem;
+      }
+
+      .nav-link {
+        margin: 0.25rem 0;
+        display: block;
+        text-align: left;
+      }
+
+      .btn-contact {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 0.75rem;
+        text-align: center;
+      }
+
+      .dropdown-menu {
+        margin-top: 0;
+      }
+
+      .navbar-toggler {
+        border: none;
+      }
+    }
+
+/* General Styles */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000000;
+    font-weight: 2px;
+    font-style: unset;
+    background: linear-gradient(rgb(255, 255, 255), rgb(170, 202, 245));
+}
+
+/* Hero Section */
+.hero-section {
+    background-color: #3e89d4;
+    background-image: linear-gradient(to bottom, #61acf7, #e9ecef);
+
+}
+
+.product-main-image {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 20px;
+}
+
+/* Brand Logos */
+.brand-logo {
+    max-height: 150px;
+    transition: transform 0.3s ease;
+
+}
+
+.brand-logo:hover {
+    transform: scale(1.05);
+}
+
+/* Product Cards */
+.product-card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgb(15, 95, 241);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-card .card-img-top {
+    height: 220px;
+    object-fit: cover;
+}
+
+/* Features Section */
+.feature-card {
+    background-color: white;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+    box-shadow: 0 5px 15px rgb(15, 95, 241);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon {
+    color: #0d6efd;
+}
+
+/* CTA Section */
+.cta-section {
+    background-image: linear-gradient(135deg, #0d6efd, #0b5ed7);
+}
+
+/* Footer */
+.footer {
+    background-color: #212529;
+}
+
+
+/* Footer Section */
+.footer {
+    background-color: #3a3c3d;
+    /* Deep blue color */
+    color: #ffffff;
+    padding: 40px 0 20px;
+    font-family: 'Arial', sans-serif;
+    position: relative;
+    box-shadow: 0 5px 15px rgb(15, 95, 241);
+}
+
+.footer-container {
+    width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 0 20px;
+
+}
+
+.footer-logo {
+    margin-bottom: 20px;
+
+}
+
+.footer-logo img {
+    max-width: 180px;
+    height: auto;
+    border-radius: 90%;
+    box-shadow: 0 5px 15px rgb(15, 95, 241);
+}
+
+.footer-about p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.footer-heading {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #4fc3f7;
+    /* Light blue accent */
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: #4fc3f7;
+    /* Light blue accent */
+}
+
+.footer-contact p {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+
+.footer-contact i {
+    margin-right: 10px;
+    color: #4fc3f7;
+}
+
+.footer-social {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.footer-social a {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.footer-social a:hover {
+    background-color: #4fc3f7;
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    margin-top: 30px;
+    border-top: 1px solid rgba(253, 252, 252, 0.1);
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+}

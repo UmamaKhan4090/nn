@@ -1,0 +1,204 @@
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cosy Air Conditioners</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #ffffff;
+      --primary-dark: #fcfdff;
+      --primary-light: #f2f7ff;
+      --white: #ffffff;
+      --light: #f8f9fa;
+      --dark: #ffffff;
+    }
+
+    /* Navbar logo */
+    .logo-animation {
+      font-size: 2.3rem;
+      color: #1439b3;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    .navbar-background {
+      background-color: #ffffff;
+      box-shadow: 0 5px 15px rgb(0, 0, 0);
+    }
+
+    .brand-text {
+      font-weight: 900;
+      font-size: 1.8rem;
+      background: linear-gradient(to right, #3964f0, #000000);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-link {
+      color: #0648ff;
+      background-color: #d9e8fc;
+      border-radius: 190px;
+      padding: 0.5rem 1.5rem !important;
+      margin-left: 0.5rem;
+      transition: all 0.3s;
+    }
+
+    .nav-link:hover {
+      background-color: #1c3eff;
+      color: #fff;
+    }
+
+    .btn-contact {
+      background-color: #d9e8fc;
+      border-radius: 50px;
+      padding: 0.5rem 1.5rem !important;
+      margin-left: 0.5rem;
+      transition: all 0.3s;
+    }
+
+    .btn-contact:hover {
+      background-color: #1c3eff;
+      color: #fff;
+    }
+
+    .dropdown-menu {
+      border: none;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    }
+
+    .dropdown-item {
+      padding: 0.5rem 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .dropdown-item:hover {
+      background-color: transparent;
+      color: #000000;
+      padding-left: 1.8rem;
+    }
+
+    /* Responsive Fixes */
+    @media (max-width: 991.98px) {
+      .navbar-collapse {
+        background: linear-gradient(135deg, #ffffff 0%, #dbe5ff 100%);
+        padding: 1rem;
+        border-radius: 0.5rem;
+        margin-top: 0.5rem;
+      }
+
+      .nav-link {
+        margin: 0.25rem 0;
+        display: block;
+        text-align: left;
+      }
+
+      .btn-contact {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 0.75rem;
+        text-align: center;
+      }
+
+      .dropdown-menu {
+        margin-top: 0;
+      }
+
+      .navbar-toggler {
+        border: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container-fluid px-3 px-md-5">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <div class="logo-animation me-2"><i class="fas fa-snowflake"></i></div>
+        <span class="brand-text">Cosy Air Conditioners</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">
+              <i class="fas fa-home d-lg-none me-2"></i>Home
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">
+              <i class="fas fa-info-circle d-lg-none me-2"></i>About Cosy
+            </a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fas fa-box-open me-1 d-none d-lg-inline"></i>Services
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" href="ac-installation.html">Installation</a></li>
+              <li><a class="dropdown-item" href="ac-maintenance.html">Maintenance</a></li>
+              <li><a class="dropdown-item" href="ac-repair.html">Repairing</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="duct-cleaning.html">Duct-Cleaning</a></li>
+              <li><a class="dropdown-item" href="refrigerant-recharge.html">Refrigerant</a></li>
+              <li><a class="dropdown-item" href="thermostat-installation.html">Thermostat</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="brandsDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fas fa-tags me-1 d-none d-lg-inline"></i>Brands
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="brandsDropdown">
+              <li><a class="dropdown-item" href="mitsubishi.html">Mitsubishi</a></li>
+              <li><a class="dropdown-item" href="orient.html">Orient</a></li>
+              <li><a class="dropdown-item" href="lg.html">LG</a></li>
+              <li><a class="dropdown-item" href="sanyo.html">Sanyo</a></li>
+              <li><a class="dropdown-item" href="carrier.html">Carrier</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link btn-contact" href="contact.html">
+              <i class="fas fa-envelope me-1"></i>
+              <span class="d-none d-md-inline">Contact Us</span>
+              <span class="d-inline d-md-none">Contact</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

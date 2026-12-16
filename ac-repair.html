@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosy Air Conditioners - Stay Cool in Style</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="acrepair.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+     <link rel="icon" href="images/logo1.jpg" type="image/x-icon">
+     <style>
+        /* Chatbot container styles */
+        #chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        /* Chatbot button styles */
+        #chatbot-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #0099ff;
+            color: white;
+            border: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        #chatbot-button:hover {
+            background-color: #0077cc;
+            transform: scale(1.1);
+        }
+        
+        /* Chatbot window styles */
+        #chatbot-window {
+            display: none;
+            width: 300px;
+            height: 400px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chatbot-header {
+            background-color: #0099ff;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+        }
+        
+        .chatbot-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #ddd;
+            background-color: white;
+        }
+        
+        #chatbot-input-field {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+        
+        #chatbot-send {
+            margin-left: 10px;
+            padding: 10px 15px;
+            background-color: #0099ff;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        
+        /* Message styles */
+        .message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 18px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        
+        .user-message {
+            background-color: #e3f2fd;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .bot-message {
+            background-color: #f1f1f1;
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 480px) {
+            #chatbot-container {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            #chatbot-window {
+                width: 280px;
+                height: 350px;
+                right: 0;
+                bottom: 70px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+   <header>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container-fluid px-3 px-md-5">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <div class="logo-animation me-2"><i class="fas fa-snowflake"></i></div>
+        <span class="brand-text">Cosy Air Conditioners</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">
+              <i class="fas fa-home d-lg-none me-2"></i>Home
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">
+              <i class="fas fa-info-circle d-lg-none me-2"></i>About Cosy
+            </a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fas fa-box-open me-1 d-none d-lg-inline"></i>Services
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" href="ac-installation.html">Installation</a></li>
+              <li><a class="dropdown-item" href="ac-maintenance.html">Maintenance</a></li>
+              <li><a class="dropdown-item" href="ac-repair.html">Repairing</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="duct-cleaning.html">Duct-Cleaning</a></li>
+              <li><a class="dropdown-item" href="refrigerant-recharge.html">Refrigerant</a></li>
+              <li><a class="dropdown-item" href="thermostat-installation.html">Thermostat</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="brandsDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fas fa-tags me-1 d-none d-lg-inline"></i>Brands
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="brandsDropdown">
+              <li><a class="dropdown-item" href="mitsubishi.html">Mitsubishi</a></li>
+              <li><a class="dropdown-item" href="orient.html">Orient</a></li>
+              <li><a class="dropdown-item" href="lg.html">LG</a></li>
+              <li><a class="dropdown-item" href="sanyo.html">Sanyo</a></li>
+              <li><a class="dropdown-item" href="carrier.html">Carrier</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link btn-contact" href="contact.html">
+              <i class="fas fa-envelope me-1"></i>
+              <span class="d-none d-md-inline">Contact Us</span>
+              <span class="d-inline d-md-none">Contact</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+    
+    <!-- Chatbot Container -->
+    <div id="chatbot-container">
+        <div id="chatbot-window">
+            <div class="chatbot-header">
+                COSY AIR CONDITIONERS Assistant
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot-message">
+                    Hello! I'm your COSY AIR CONDITIONERS assistant. How can I help you today?
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbot-input-field" placeholder="Type your question...">
+                <button id="chatbot-send">Send</button>
+            </div>
+        </div>
+        <button id="chatbot-button">💬</button>
+    </div>
+
+    <script>
+        // Toggle chatbot window
+        document.getElementById('chatbot-button').addEventListener('click', function() {
+            const chatbotWindow = document.getElementById('chatbot-window');
+            if (chatbotWindow.style.display === 'flex') {
+                chatbotWindow.style.display = 'none';
+            } else {
+                chatbotWindow.style.display = 'flex';
+            }
+        });
+        
+        // Send message function
+        document.getElementById('chatbot-send').addEventListener('click', sendMessage);
+        document.getElementById('chatbot-input-field').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        function sendMessage() {
+            const inputField = document.getElementById('chatbot-input-field');
+            const message = inputField.value.trim();
+            
+            if (message) {
+                // Add user message to chat
+                addMessage(message, 'user');
+                inputField.value = '';
+                
+                // Simulate bot thinking
+                setTimeout(() => {
+                    const botResponse = generateResponse(message);
+                    addMessage(botResponse, 'bot');
+                }, 500);
+            }
+        }
+        
+        function addMessage(text, sender) {
+            const messagesContainer = document.getElementById('chatbot-messages');
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message');
+            messageElement.classList.add(sender + '-message');
+            messageElement.textContent = text;
+            messagesContainer.appendChild(messageElement);
+            
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        // Simple response generation (replace with actual AI integration)
+        function generateResponse(userMessage) {
+            const lowerMessage = userMessage.toLowerCase();
+            
+            // Common questions about air conditioners
+            if (lowerMessage.includes('hello') || lowerMessage.includes('hi')) {
+                return "Hello! Welcome to COSY AIR CONDITIONERS. How can I assist you today?";
+            } else if (lowerMessage.includes('price') || lowerMessage.includes('cost')) {
+                return "Our air conditioners range from ₹25,000 to ₹80,000 depending on the model and features. Would you like details on a specific model?";
+            } else if (lowerMessage.includes('install') || lowerMessage.includes('installation')) {
+                return "We provide professional installation services with every purchase. Installation typically takes 2-4 hours and is done by certified technicians.";
+            } else if (lowerMessage.includes('service') || lowerMessage.includes('maintenance')) {
+                return "We offer annual maintenance contracts starting at ₹2,500/year. This includes 2 servicing visits and priority support.";
+            } else if (lowerMessage.includes('warranty')) {
+                return "All our ACs come with a 5-year warranty on compressor and 1-year comprehensive warranty. Extended warranty options are available.";
+            } else if (lowerMessage.includes('contact') || lowerMessage.includes('number')) {
+                return "You can reach us at 1800-123-4567 or visit our showroom at 123 Cool Street, Mumbai. We're open 9AM-8PM daily.";
+            } else if (lowerMessage.includes('model') || lowerMessage.includes('type')) {
+                return "We offer split ACs (1 ton to 2 ton), window ACs, and inverter ACs from top brands like Daikin, LG, and Voltas. Which type are you interested in?";
+            } else if (lowerMessage.includes('energy') || lowerMessage.includes('star') || lowerMessage.includes('efficient')) {
+                return "Our 5-star rated inverter ACs can save up to 40% on electricity bills compared to conventional models. Would you like recommendations?";
+            } else {
+                return "Thank you for your question about COSY AIR CONDITIONERS. For detailed assistance, please call our customer care at 1800-123-4567 or visit our website.";
+            }
+        }
+    </script>
+
+
+    <!-- Hero Section -->
+    <section class="repair-hero">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-lg-8 text-white">
+                    <h1 class="display-4 fw-bold mb-4">24/7 AC Repair Services</h1>
+                    <p class="lead mb-4">Fast, reliable solutions for all your air conditioning problems</p>
+                    <a href="#booking" class="btn btn-primary btn-lg px-4 py-2 me-2">Book Now</a>
+                    <a href="tel:+1234567890" class="btn btn-outline-light btn-lg px-4 py-2">
+                        <i class="fas fa-phone me-1"></i> Call for Emergency
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Common Problems -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-primary">Common AC Problems We Fix</h2>
+                <p class="lead">We repair all types of air conditioning issues quickly and effectively</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="problem-card">
+                        <div class="problem-icon bg-danger">
+                            <i class="fas fa-fire-alt"></i>
+                        </div>
+                        <h4>Not Cooling</h4>
+                        <p>When your AC is running but not cooling properly</p>
+                        <ul class="problem-causes">
+                            <li>Low refrigerant</li>
+                            <li>Dirty coils</li>
+                            <li>Compressor issues</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="problem-card">
+                        <div class="problem-icon bg-warning">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <h4>Water Leaks</h4>
+                        <p>When your AC is leaking water inside your home</p>
+                        <ul class="problem-causes">
+                            <li>Clogged drain line</li>
+                            <li>Broken drain pan</li>
+                            <li>Frozen evaporator</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="problem-card">
+                        <div class="problem-icon bg-info">
+                            <i class="fas fa-volume-up"></i>
+                        </div>
+                        <h4>Strange Noises</h4>
+                        <p>When your AC makes unusual sounds during operation</p>
+                        <ul class="problem-causes">
+                            <li>Loose parts</li>
+                            <li>Fan issues</li>
+                            <li>Motor problems</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="problem-card">
+                        <div class="problem-icon bg-secondary">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4>Electrical Issues</h4>
+                        <p>When your AC won't turn on or keeps tripping breaker</p>
+                        <ul class="problem-causes">
+                            <li>Faulty wiring</li>
+                            <li>Capacitor failure</li>
+                            <li>Thermostat issues</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="problem-card">
+                        <div class="problem-icon bg-success">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <h4>Poor Airflow</h4>
+                        <p>When air isn't circulating properly through vents</p>
+                        <ul class="problem-causes">
+                            <li>Clogged filters</li>
+                            <li>Duct obstructions</li>
+                            <li>Blower problems</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="problem-card">
+                        <div class="problem-icon bg-primary">
+                            <i class="fas fa-thermometer-half"></i>
+                        </div>
+                        <h4>Thermostat Problems</h4>
+                        <p>When temperature control isn't working correctly</p>
+                        <ul class="problem-causes">
+                            <li>Calibration issues</li>
+                            <li>Wiring problems</li>
+                            <li>Battery replacement</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Repair Process -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="images/ac repair" alt="AC Repair Process" class="img-fluid rounded shadow">
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="fw-bold text-primary mb-4">Our AC Repair Process</h2>
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h5>Diagnosis</h5>
+                            <p>Our technicians perform a thorough inspection to identify the root cause of the problem
+                            </p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h5>Explanation</h5>
+                            <p>We explain the issue in simple terms and provide repair options</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h5>Approval</h5>
+                            <p>We provide a transparent quote and only proceed with your approval</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h5>Repair</h5>
+                            <p>Our certified technicians perform the repair using quality parts</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h5>Testing</h5>
+                            <p>We test the system to ensure everything is working perfectly</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Booking Section -->
+   <section id="booking" class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="fw-bold mb-4">Request AC Repair Service</h2>
+                <p class="lead mb-5">Fill out the form below and we'll contact you within 30 minutes</p>
+
+                <form id="repairForm" class="booking-form bg-white text-dark p-4 rounded shadow needs-validation" novalidate>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" id="repairName" placeholder="Your Name" 
+                                   pattern="[A-Za-z ]{3,}" 
+                                   title="Please enter at least 3 alphabetical characters"
+                                   required>
+                            <div class="invalid-feedback">Please enter a valid name (minimum 3 letters)</div>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="tel" class="form-control" id="repairPhone" placeholder="Phone Number" 
+                                   pattern="[0-9]{10,15}"
+                                   title="10-15 digit phone number"
+                                   required>
+                            <div class="invalid-feedback">Please enter a valid phone number (10-15 digits)</div>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="email" class="form-control" id="repairEmail" placeholder="Email Address"
+                                   pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$">
+                            <div class="invalid-feedback">Please enter a valid email address</div>
+                        </div>
+                        <div class="col-md-6">
+                            <select class="form-select" id="problemType" required>
+                                <option value="" selected disabled>Select Problem Type</option>
+                                <option>Not Cooling</option>
+                                <option>Water Leaks</option>
+                                <option>Strange Noises</option>
+                                <option>Electrical Issues</option>
+                                <option>Poor Airflow</option>
+                                <option>Thermostat Problems</option>
+                                <option>Other Issue</option>
+                            </select>
+                            <div class="invalid-feedback">Please select your problem type</div>
+                        </div>
+                        <div class="col-12">
+                            <textarea class="form-control" id="problemDescription" rows="3"
+                                placeholder="Describe your AC problem" minlength="10" required></textarea>
+                            <div class="invalid-feedback">Please describe your problem (minimum 10 characters)</div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="emergencyCheck">
+                                <label class="form-check-label" for="emergencyCheck">
+                                    This is an emergency (24/7 service available)
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary btn-lg w-100 py-2">
+                                <i class="fas fa-wrench me-1"></i> Request Repair
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+// Enhanced validation for repair form
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('repairForm');
+    
+    // Real-time validation
+    form.addEventListener('input', function(e) {
+        const input = e.target;
+        if (input.checkValidity()) {
+            input.classList.remove('is-invalid');
+            input.classList.add('is-valid');
+        } else {
+            input.classList.remove('is-valid');
+        }
+    });
+
+    // Form submission
+    form.addEventListener('submit', function(e) {
+        if (!form.checkValidity()) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // Add invalid class to all invalid fields
+            const invalidFields = form.querySelectorAll(':invalid');
+            invalidFields.forEach(field => {
+                field.classList.add('is-invalid');
+            });
+        }
+        
+        form.classList.add('was-validated');
+    });
+
+    // Special validation for textarea on blur
+    const problemDescription = document.getElementById('problemDescription');
+    problemDescription.addEventListener('blur', function() {
+        if (this.value.length < 10 && this.value.length > 0) {
+            this.classList.add('is-invalid');
+        }
+    });
+});
+</script>
+ 
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <img src="images/footer3.jpg" alt="Cosy Air Conditioners">
+                </div>
+                <p>Providing premium air conditioning solutions for homes and businesses since 2010. We keep you cool
+                    when it's hot outside.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h3 class="footer-heading">Quick Links</h3>
+                <ul>
+                    <nav>
+                        <ul>
+                           <a href="index.html">Home</a>
+                        </ul>
+                    </nav>
+                    <nav>
+                        <ul>
+                            <a href="about.html">About Cosy</a>
+                        </ul>
+                    </nav>
+                    <nav>
+                        <ul>
+                            <a href="ac-installation.html">Services</a>
+                        </ul>
+                    </nav>
+                    <nav>
+                        <ul>
+                            <a href="brands.html">Brands</a>
+                        </ul>
+                    </nav>
+                    <nav>
+                        <ul>
+                            <a href="contact.html">Contact us</a>
+                        </ul>
+                    </nav>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3 class="footer-heading">Services</h3>
+                <ul>
+                    <nav>
+                        <ul>
+                            <a href="ac-installation.html">AC-Installation</a>
+                        </ul>
+                    </nav>
+                    <nav>
+                        <ul>
+                            <a href="ac-maintenance.html">AC-Maintenance</a>
+                        </ul>
+                    </nav>
+                    <nav>
+                        <ul>
+                            <a href="ac-repair.html">AC-Repair</a>
+                        </ul>
+                    </nav>
+                    <nav>
+                        <ul>
+                            <a href="duct-cleaning.html">Duct-Cleaning</a>
+                        </ul>
+                    </nav>
+                    <nav>
+                        <ul>
+                            <a href="refrigerant-recharge.html">Refrigerant-recharge</a>
+                        </ul>
+                    </nav>
+                    <nav>
+                        <ul>
+                            <a href="thermostat-installation.html">Thermostat-Installation</a>
+                        </ul>
+                    </nav>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h3 class="footer-heading">Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> DHA Phase 6 Khayaban-e-Muhafiz Karachi,Pakistan</p>
+                <p><i class="fas fa-phone-alt"></i> (92) 4156-78970</p>
+                <p><i class="fas fa-envelope"></i> info@cosyairconditioners.com</p>
+                <p><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 6:00 PM</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2023 Cosy Air Conditioners. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a
+                    href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

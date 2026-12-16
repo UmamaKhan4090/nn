@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+     <header>
+        <h1>Cosy Air Conditioners</h1>
+        <p>Perfecting the Air for Your Comfort</p>
+    </header>
+    
+    <div class="container">
+        <div class="products">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('https://via.placeholder.com/300x200?text=Cosy+Pro+1.5Ton')"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Cosy Pro 1.5 Ton Inverter AC</h3>
+                    <ul class="product-features">
+                        <li>5-Star Energy Rating</li>
+                        <li>AI Smart Cooling</li>
+                        <li>Ultra Quiet Operation</li>
+                        <li>Anti-Bacterial Filter</li>
+                    </ul>
+                    <div class="product-price">₹42,999</div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary" onclick="addToCart('Cosy Pro 1.5 Ton', 42999, 'https://via.placeholder.com/300x200?text=Cosy+Pro+1.5Ton')">Add to Cart</button>
+                        <button class="btn btn-outline">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('https://via.placeholder.com/300x200?text=Cosy+Elite+2Ton')"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Cosy Elite 2 Ton Inverter AC</h3>
+                    <ul class="product-features">
+                        <li>5-Star Energy Rating</li>
+                        <li>Turbo Cool Technology</li>
+                        <li>Wi-Fi Smart Control</li>
+                        <li>Self-Cleaning</li>
+                    </ul>
+                    <div class="product-price">₹56,499</div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary" onclick="addToCart('Cosy Elite 2 Ton', 56499, 'https://via.placeholder.com/300x200?text=Cosy+Elite+2Ton')">Add to Cart</button>
+                        <button class="btn btn-outline">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('https://via.placeholder.com/300x200?text=Cosy+Mini+1Ton')"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Cosy Mini 1 Ton Inverter AC</h3>
+                    <ul class="product-features">
+                        <li>3-Star Energy Rating</li>
+                        <li>Eco Sleep Mode</li>
+                        <li>Compact Design</li>
+                        <li>Low Maintenance</li>
+                    </ul>
+                    <div class="product-price">₹32,799</div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary" onclick="addToCart('Cosy Mini 1 Ton', 32799, 'https://via.placeholder.com/300x200?text=Cosy+Mini+1Ton')">Add to Cart</button>
+                        <button class="btn btn-outline">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be added here dynamically -->
+            <p id="emptyCartMessage">Your cart is empty</p>
+        </div>
+        
+        <div class="cart-totals">
+            <div class="cart-total-row">
+                <span>Subtotal:</span>
+                <span id="cartSubtotal">₹0</span>
+            </div>
+            <div class="cart-total-row">
+                <span>Shipping:</span>
+                <span>FREE</span>
+            </div>
+            <div class="cart-total-row">
+                <span>Estimated GST:</span>
+                <span id="cartGst">₹0</span>
+            </div>
+            <div class="cart-total-row" style="font-weight: bold; font-size: 1.2rem;">
+                <span>Total:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            
+            <button class="checkout-btn">PROCEED TO CHECKOUT</button>
+        </div>
+    </div>
+    
+    <!-- Cart Icon -->
+    <div class="cart-icon" onclick="toggleCart()">
+        🛒
+        <div class="cart-count" id="cartCount">0</div>
+    </div>
+    
+    <script>
+        let cart = [];
+        
+        // Load cart from localStorage
+        if (localStorage.getItem('cart')) {
+            cart = JSON.parse(localStorage.getItem('cart'));
+            updateCartUI();
+        }
+        
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('active');
+        }
+        
+        function addToCart(name, price, image) {
+            // Check if item already exists in cart
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name,
+                    price,
+                    image,
+                    quantity: 1
+                });
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            // Update UI
+            updateCartUI();
+            
+            // Show cart sidebar
+            document.getElementById('cartSidebar').classList.add('active');
+            
+            // Confirmation
+            alert(`${name} added to cart!`);
+        }
+        
+        function updateCartUI() {
+            const cartItemsEl = document.getElementById('cartItems');
+            const emptyCartMessage = document.getElementById('emptyCartMessage');
+            const cartCountEl = document.getElementById('cartCount');
+            const cartSubtotalEl = document.getElementById('cartSubtotal');
+            const cartGstEl = document.getElementById('cartGst');
+            const cartTotalEl = document.getElementById('cartTotal');
+            
+            // Update cart count
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountEl.textContent = totalItems;
+            
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+                cartItemsEl.innerHTML = '<p id="emptyCartMessage">Your cart is empty</p>';
+            } else {
+                emptyCartMessage.style.display = 'none';
+                
+                // Clear existing items
+                cartItemsEl.innerHTML = '';
+                
+                // Add each item to cart UI
+                cart.forEach((item, index) => {
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'cart-item';
+                    itemEl.innerHTML = `
+                        <div class="cart-item-image" style="background-image: url('${item.image}')"></div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-price">₹${item.price.toLocaleString('en-IN')}</div>
+                            <div class="cart-item-actions">
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                                <input type="number" class="quantity-input" value="${item.quantity}" min="1" onchange="updateQuantityInput(${index}, this.value)">
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                                <button class="remove-item" onclick="removeItem(${index})">Remove</button>
+                            </div>
+                        </div>
+                    `;
+                    cartItemsEl.appendChild(itemEl);
+                });
+            }
+            
+            // Calculate totals
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const gst = subtotal * 0.18; // 18% GST
+            const total = subtotal + gst;
+            
+            // Update totals in UI
+            cartSubtotalEl.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+            cartGstEl.textContent = `₹${gst.toLocaleString('en-IN')}`;
+            cartTotalEl.textContent = `₹${total.toLocaleString('en-IN')}`;
+        }
+        
+        function updateQuantity(index, change) {
+            const newQuantity = cart[index].quantity + change;
+            
+            if (newQuantity < 1) {
+                removeItem(index);
+                return;
+            }
+            
+            cart[index].quantity = newQuantity;
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+        
+        function updateQuantityInput(index, value) {
+            const quantity = parseInt(value);
+            
+            if (isNaN(quantity) || quantity < 1) {
+                cart[index].quantity = 1;
+            } else {
+                cart[index].quantity = quantity;
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+        
+        function removeItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+    </script>
+</body>
+</html>

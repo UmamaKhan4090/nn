@@ -1,0 +1,589 @@
+/* General Styles */
+  :root {
+      --primary-color: #ffffff;
+      --primary-dark: #fcfdff;
+      --primary-light: #f2f7ff;
+      --white: #ffffff;
+      --light: #f8f9fa;
+      --dark: #ffffff;
+    }
+
+    /* Navbar logo */
+    .logo-animation {
+      font-size: 2.3rem;
+      color: #1439b3;
+      animation: pulse 2s infinite;
+    }
+    .navbar {
+ 
+  box-shadow: 0 4px 20px rgba(52, 116, 255, 0.5) !important;
+}
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    .navbar-background {
+      background-color: #ffffff;
+      box-shadow: 0 5px 15px rgb(0, 0, 0);
+    }
+
+    .brand-text {
+      font-weight: 900;
+      font-size: 1.8rem;
+      background: linear-gradient(to right, #3964f0, #000000);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-link {
+      color: #0648ff;
+      background-color: #d9e8fc;
+      border-radius: 190px;
+      padding: 0.5rem 1.5rem !important;
+      margin-left: 0.5rem;
+      transition: all 0.3s;
+    }
+
+    .nav-link:hover {
+      background-color: #1c3eff;
+      color: #fff;
+    }
+
+    .btn-contact {
+      background-color: #d9e8fc;
+      border-radius: 50px;
+      padding: 0.5rem 1.5rem !important;
+      margin-left: 0.5rem;
+      transition: all 0.3s;
+    }
+
+    .btn-contact:hover {
+      background-color: #1c3eff;
+      color: #fff;
+    }
+
+    .dropdown-menu {
+      border: none;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    }
+
+    .dropdown-item {
+      padding: 0.5rem 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .dropdown-item:hover {
+      background-color: transparent;
+      color: #000000;
+      padding-left: 1.8rem;
+    }
+
+    /* Responsive Fixes */
+    @media (max-width: 991.98px) {
+      .navbar-collapse {
+        background: linear-gradient(135deg, #ffffff 0%, #dbe5ff 100%);
+        padding: 1rem;
+        border-radius: 0.5rem;
+        margin-top: 0.5rem;
+      }
+
+      .nav-link {
+        margin: 0.25rem 0;
+        display: block;
+        text-align: left;
+      }
+
+      .btn-contact {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 0.75rem;
+        text-align: center;
+      }
+
+      .dropdown-menu {
+        margin-top: 0;
+      }
+
+      .navbar-toggler {
+        border: none;
+      }
+    }
+
+
+/* Hero Section */
+.services-hero {
+   background: linear-gradient(rgba(248, 248, 250, 0.9), rgba(58, 86, 128, 0.9)),
+    url('https://png.pngtree.com/thumb_back/fh260/background/20240522/pngtree-air-condition-outdoor-unit-compressor-install-outside-the-house-with-blue-image_15692645.jpg');
+     box-shadow: 0 5px 15px rgb(3, 109, 248);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  
+    margin-top: 56px; /* To account for fixed navbar */
+}
+
+/* Section Titles */
+.section-title {
+    font-weight: 700;
+    color: #000000;
+    position: relative;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.section-title:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: #137ada;
+}
+
+.section-subtitle {
+    color: #000000;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Service Cards */
+.service-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgb(15, 95, 241);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    padding: 20px;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card-icon {
+    font-size: 3rem;
+    color: #3498db;
+    margin-bottom: 20px;
+}
+
+.card-title {
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.card-text {
+    color: #000000;
+    margin-bottom: 20px;
+}
+/* Warranty Page Container */
+.warranty-page {
+    padding: 20px 0;
+}
+
+/* Header Styles */
+.warranty-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.warranty-header h1 {
+    font-weight: 700;
+    color: var(--primary-blue);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    display: inline-block;
+}
+
+.warranty-header h1::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background-color: var(--primary-blue);
+     
+}
+
+/* Main Warranty Card */
+.warranty-card {
+    background-color: var(--white);
+    border-radius: 15px;
+    padding: 40px;
+     box-shadow: 0 5px 15px rgb(15, 95, 241);
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.5s ease;
+    transform-style: preserve-3d;
+}
+
+.warranty-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(90deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+    
+}
+
+
+.warranty-card h2 {
+    color: var(--primary-blue);
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+    
+}
+
+.warranty-card p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+/* Warranty Badge */
+.warranty-badge {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 100px;
+    background-color: var(--primary-blue);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+     box-shadow: 0 5px 15px rgb(0, 0, 0);
+    z-index: 1;
+}
+
+.badge-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--white);
+     box-shadow: 0 5px 15px rgb(15, 95, 241);
+}
+
+.badge-content .number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.badge-content .text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Features Section */
+.warranty-features {
+    margin-bottom: 60px;
+}
+
+.feature-card {
+    background-color: var(--white);
+    border-radius: 15px;
+    padding: 30px;
+    height: 100%;
+     box-shadow: 0 5px 15px rgb(15, 95, 241);
+    transition: all 0.5s ease;
+    transform-style: preserve-3d;
+    border-top: 5px solid var(--primary-blue);
+}
+
+.feature-card:hover {
+    transform: translateY(-10px) !important;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon {
+    width: 70px;
+    height: 70px;
+    background-color: var(--light-blue);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+}
+
+.feature-icon i {
+    font-size: 2rem;
+    color: var(--primary-blue);
+}
+
+.feature-card h3 {
+    color: var(--primary-blue);
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    text-align: center;
+    margin-bottom: 0;
+}
+
+/* Brands Section */
+.warranty-brands {
+    padding: 60px 0;
+    background-color: var(--white);
+}
+
+.warranty-brands h2 {
+    color: var(--primary-blue);
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+}
+
+.warranty-brands h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: var(--primary-blue);
+}
+
+.brands-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 30px;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+     
+}
+
+.brand-logo {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+    transition: all 0.5s ease;
+    transform-style: preserve-3d;
+     box-shadow: 0 5px 15px rgb(15, 95, 241);
+}
+
+
+.brand-logo img {
+    max-width: 100%;
+    max-height: 100px;
+    width: auto;
+    height: auto;
+    
+    transition: filter 0.3s ease;
+}
+
+.brand-logo:hover img {
+    filter: grayscale(0) contrast(100%);
+}
+
+/* CTA Section */
+.cta-section {
+    background: linear-gradient(135deg, #d5e4fc, #1387fc);
+}
+
+/* Footer Section */
+.footer {
+    background-color: #3a3c3d; /* Deep blue color */
+    color: #ffffff;
+    padding: 40px 0 20px;
+    font-family: 'Arial', sans-serif;
+    position: relative;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 0 20px;
+}
+
+.footer-logo {
+    margin-bottom: 20px;
+}
+
+.footer-logo img {
+    max-width: 180px;
+    height: auto;
+    border-radius: 90%;
+     box-shadow: 0 5px 15px rgb(15, 95, 241);
+}
+
+.footer-about p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.footer-heading {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #4fc3f7; /* Light blue accent */
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: #4fc3f7; /* Light blue accent */
+}
+
+.footer-contact p {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+
+.footer-contact i {
+    margin-right: 10px;
+    color: #4fc3f7;
+}
+
+.footer-social {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.footer-social a {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.footer-social a:hover {
+    background-color: #4fc3f7;
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    margin-top: 30px;
+    border-top: 1px solid rgba(253, 252, 252, 0.1);
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .services-hero {
+        padding: 60px 0;
+    }
+    
+    .display-4 {
+        font-size: 2.5rem;
+    }
+}
+
+
+/* Service Page Specific Styles */
+.service-page-hero {
+    margin-top: 56px;
+    background-color: #f8f9fa;
+}
+
+.process-steps .step {
+    display: flex;
+    align-items: flex-start;
+}
+
+.step-number {
+    background-color: #3498db;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    flex-shrink: 0;
+    font-weight: bold;
+}
+
+.step-content {
+    flex-grow: 1;
+}
+
+.step-content h4 {
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.service-sidebar {
+    position: sticky;
+    top: 20px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.system-types .list-group-item {
+    border-left: 0;
+    border-right: 0;
+    padding-left: 0;
+}
+
+.system-types .list-group-item:first-child {
+    border-top: 0;
+}
+
+.system-types .list-group-item:last-child {
+    border-bottom: 0;
+}
